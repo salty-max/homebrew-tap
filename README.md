@@ -22,10 +22,15 @@ brew update
 
 ## Platforms
 
-Each formula ships pre-built binaries for `aarch64-darwin` (Apple Silicon
-macOS) and `x86_64-linux` (Linux on Intel/AMD). Other targets are
-released in the upstream project but not currently distributed here —
-file an issue if you need one.
+Each formula ships pre-built binaries for:
+
+- `aarch64-darwin` — Apple Silicon macOS
+- `x86_64-darwin` — Intel macOS
+- `x86_64-linux` — Linux on Intel / AMD
+
+Other targets (Windows, `wasm32-wasi`) are released in the upstream
+project but not currently distributed here — file an issue if you
+need one.
 
 ## License
 

@@ -1,20 +1,24 @@
 class Gero < Formula
   desc "16-bit virtual machine, assembler, disassembler, and Lua-style language compiler"
   homepage "https://github.com/salty-max/gero"
-  version "0.1.1"
+  version "0.1.2"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/salty-max/gero/releases/download/v#{version}/gero-v#{version}-aarch64-macos.tar.gz"
-      sha256 "2bbadf7ff923fca9140cdc30262f5a1a4c5cdb39c68814f04a488dae757d227e"
+      sha256 "7dbbb0f684991af96a49b0be276ab546bbb8dd7a31054bdf6cdb58a6b18f65d1"
+    end
+    on_intel do
+      url "https://github.com/salty-max/gero/releases/download/v#{version}/gero-v#{version}-x86_64-macos.tar.gz"
+      sha256 "74892af7367472785de8e495b465b6ce7e349b9d000ee0aec9b5bec3552141a4"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/salty-max/gero/releases/download/v#{version}/gero-v#{version}-x86_64-linux.tar.gz"
-      sha256 "97ad1704d296c491464cfb1b7df47bab9b834c28d7cdb57e2c9a9b1d83b350cc"
+      sha256 "7fe5902b6b4465077c3c73ae0f618aa700995f54699df6c884f099a3b685da9a"
     end
   end
 
@@ -23,6 +27,6 @@ class Gero < Formula
   end
 
   test do
-    assert_match(/^gero /, shell_output("#{bin}/gero --version"))
+    assert_match(/^gero 0\.1\.2$/, shell_output("#{bin}/gero --version").chomp)
   end
 end
